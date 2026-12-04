@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
-var speed = 150.0
-var acceleration = 0.2
-var deceleration = 0.2
+var speed = 40.0
+var acceleration = 0.1
+var deceleration = 0.1
 
 
 var max_stamina = 100.0
@@ -12,7 +12,7 @@ var unlimited_stamina = false
 @onready var animated_sprite = $AnimatedSprite2D
 
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	get_input()
 	update_animation()
 

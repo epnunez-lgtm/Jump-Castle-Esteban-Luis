@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wwkfnq3xo75d"
-path="res://.godot/imported/shiny orb.png-a74c583e34211c3d0d4d6fe6ebd3852f.ctex"
+uid="uid://cdpav6y77b8n1"
+path="res://.godot/imported/options_pressed.png-5a6be9ca20676c77374f528b57dd3846.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://shiny orb.png"
-dest_files=["res://.godot/imported/shiny orb.png-a74c583e34211c3d0d4d6fe6ebd3852f.ctex"]
+source_file="res://assets/menu/bottoms/options_pressed.png"
+dest_files=["res://.godot/imported/options_pressed.png-5a6be9ca20676c77374f528b57dd3846.ctex"]
 
 [params]
 

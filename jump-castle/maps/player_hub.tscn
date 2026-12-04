@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c21s0su6df2sv"]
 
-[ext_resource type="Texture2D" path="res://assets/hubplayer.png" id="1_bsgcr"]
+[ext_resource type="Texture2D" uid="uid://cklfbs5csmo6g" path="res://assets/character/hubplayer.png" id="1_bsgcr"]
+[ext_resource type="Script" uid="uid://clgsiwbe1qy60" path="res://scrips/player_maze.gd" id="1_ry7x1"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c7n5c"]
 atlas = ExtResource("1_bsgcr")
@@ -41,22 +42,25 @@ animations = [{
 "texture": SubResource("AtlasTexture_o3w1o")
 }],
 "loop": 1,
-"name": &"default",
+"name": &"walk",
 "speed": 8.0
 }]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fque1"]
-size = Vector2(20, 43)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_onht3"]
 
-[node name="Player_Hub" type="Node2D" unique_id=163611087]
+[node name="Player_Hub" type="CharacterBody2D" unique_id=1309805140]
+scale = Vector2(0.47992334, 0.34920108)
+script = ExtResource("1_ry7x1")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2133398198]
 sprite_frames = SubResource("SpriteFrames_71ky3")
-frame_progress = 0.7387457
+animation = &"walk"
+frame_progress = 0.27318418
 
 [node name="Area2D" type="Area2D" parent="." unique_id=597485204]
+scale = Vector2(0.7526181, 0.8133256)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1934503932]
-position = Vector2(0, 23.499998)
-scale = Vector2(5, 5)
-shape = SubResource("RectangleShape2D_fque1")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1934503932]
+position = Vector2(-3.2713702, 28.472317)
+scale = Vector2(-2.4915128, 4.707339)
+shape = SubResource("CapsuleShape2D_onht3")
