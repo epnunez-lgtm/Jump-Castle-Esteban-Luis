@@ -46,7 +46,8 @@ animations = [{
 "speed": 8.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_onht3"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ctfur"]
+size = Vector2(20, 29.200495)
 
 [node name="Player_Hub" type="CharacterBody2D" unique_id=1309805140]
 scale = Vector2(0.47992334, 0.34920108)
@@ -61,6 +62,7 @@ frame_progress = 0.27318418
 scale = Vector2(0.7526181, 0.8133256)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1934503932]
-position = Vector2(-3.2713702, 28.472317)
-scale = Vector2(-2.4915128, 4.707339)
-shape = SubResource("CapsuleShape2D_onht3")
+position = Vector2(-3.2713692, 60.137257)
+rotation = -3.1415925
+scale = Vector2(2.4915128, -4.7073383)
+shape = SubResource("RectangleShape2D_ctfur")
