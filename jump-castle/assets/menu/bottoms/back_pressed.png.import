@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b6ksravao0atl"
-path="res://.godot/imported/brick & Stone tilset.png-870a111a7815c4c02105465b69244654.ctex"
+uid="uid://cv0s3x6gtmy6l"
+path="res://.godot/imported/back_pressed.png-4feb59f45cf8a917c79d0bec2b95cf32.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://brick & Stone tilset.png"
-dest_files=["res://.godot/imported/brick & Stone tilset.png-870a111a7815c4c02105465b69244654.ctex"]
+source_file="res://assets/menu/bottoms/back_pressed.png"
+dest_files=["res://.godot/imported/back_pressed.png-4feb59f45cf8a917c79d0bec2b95cf32.ctex"]
 
 [params]
 

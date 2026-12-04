@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://tl3aih17hbqk"]
 
-[ext_resource type="Texture2D" uid="uid://wwkfnq3xo75d" path="res://shiny orb.png" id="1_ogqpy"]
-[ext_resource type="Script" uid="uid://dk3h3mwd64jsy" path="res://orb.gd" id="1_xdlj8"]
+[ext_resource type="Texture2D" uid="uid://wwkfnq3xo75d" path="res://assets/level_objects/shiny orb.png" id="1_ogqpy"]
+[ext_resource type="Script" uid="uid://dk3h3mwd64jsy" path="res://scrips/orb.gd" id="1_xdlj8"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_fque1"]
 
