@@ -1,0 +1,207 @@
+[gd_scene format=3 uid="uid://btw0wsq2q4y20"]
+
+[ext_resource type="Texture2D" uid="uid://bitawora7t3ky" path="res://assets/enemies/spider/side/biomech_spider_side view17.png" id="1_6cjfu"]
+[ext_resource type="Script" uid="uid://blvyu04mb3126" path="res://scripts/spider_boss.gd" id="1_f5r4v"]
+[ext_resource type="Texture2D" uid="uid://blnnfgqqu5bxd" path="res://assets/enemies/spider/side/biomech_spider_side view18.png" id="2_f5r4v"]
+[ext_resource type="Texture2D" uid="uid://ceesl7g6ain7w" path="res://assets/enemies/spider/side/biomech_spider_side view19.png" id="3_maf43"]
+[ext_resource type="Texture2D" uid="uid://dutr7qxya223p" path="res://assets/enemies/spider/side/biomech_spider_side view20.png" id="4_qkkgd"]
+[ext_resource type="Texture2D" uid="uid://c4yqudoio41hf" path="res://assets/enemies/spider/side/biomech_spider_side view21.png" id="5_1ncue"]
+[ext_resource type="Texture2D" uid="uid://brooh5jttnlpf" path="res://assets/enemies/spider/side/biomech_spider_side view22.png" id="6_d063a"]
+[ext_resource type="Texture2D" uid="uid://iu71s1w2kqn3" path="res://assets/enemies/spider/side/biomech_spider_side view23.png" id="7_84fxl"]
+[ext_resource type="Texture2D" uid="uid://2gwyyklpadxn" path="res://assets/enemies/spider/side/biomech_spider_side view24.png" id="8_c7vfc"]
+[ext_resource type="Texture2D" uid="uid://q8iuuoj4a4qm" path="res://assets/enemies/spider/side/biomech_spider_side view25.png" id="9_ot74t"]
+[ext_resource type="Texture2D" uid="uid://b5mwjawr427rs" path="res://assets/enemies/spider/side/biomech_spider_side view26.png" id="10_fsry5"]
+[ext_resource type="Texture2D" uid="uid://cjcwiw505a0nr" path="res://assets/enemies/spider/side/biomech_spider_side view27.png" id="11_ed2x2"]
+[ext_resource type="Texture2D" uid="uid://b0jawajg55fop" path="res://assets/enemies/spider/side/biomech_spider_side view28.png" id="12_wvth1"]
+[ext_resource type="Texture2D" uid="uid://burhfh3c1vsy4" path="res://assets/enemies/spider/side/biomech_spider_side view29.png" id="13_qp0hy"]
+[ext_resource type="Texture2D" uid="uid://b17ydu4eblmy1" path="res://assets/enemies/spider/side/biomech_spider_side view30.png" id="14_us1jr"]
+[ext_resource type="Texture2D" uid="uid://7rok887br4pd" path="res://assets/enemies/spider/side/biomech_spider_side view31.png" id="15_ui1wd"]
+[ext_resource type="Texture2D" uid="uid://c0yp31nspj3ix" path="res://assets/enemies/spider/side/biomech_spider_side view32.png" id="16_cwr7k"]
+[ext_resource type="Texture2D" uid="uid://d34mtngahnv4k" path="res://assets/enemies/spider/side/biomech_spider_side view33.png" id="17_s8vjk"]
+[ext_resource type="Texture2D" uid="uid://1l8rch2rgfhs" path="res://assets/enemies/spider/side/biomech_spider_side view34.png" id="18_w5rch"]
+[ext_resource type="Texture2D" uid="uid://20gc2hqb0l7t" path="res://assets/enemies/spider/side/biomech_spider_side view35.png" id="19_tc572"]
+[ext_resource type="Texture2D" uid="uid://qss26l4c67w2" path="res://assets/enemies/spider/side/biomech_spider_side view36.png" id="20_x5duk"]
+[ext_resource type="Texture2D" uid="uid://bigb8vsolpub1" path="res://assets/enemies/spider/side/biomech_spider_side view1.png" id="21_ro3h6"]
+[ext_resource type="Texture2D" uid="uid://uxlyh3valigw" path="res://assets/enemies/spider/side/biomech_spider_side view2.png" id="22_bv4nu"]
+[ext_resource type="Texture2D" uid="uid://bo4esk6eghbl4" path="res://assets/enemies/spider/side/biomech_spider_side view3.png" id="23_wu0eb"]
+[ext_resource type="Texture2D" uid="uid://4038pdal8h8s" path="res://assets/enemies/spider/side/biomech_spider_side view4.png" id="24_u0sdc"]
+[ext_resource type="Texture2D" uid="uid://c24tuodc3i53r" path="res://assets/enemies/spider/side/biomech_spider_side view5.png" id="25_4olm8"]
+[ext_resource type="Texture2D" uid="uid://8w1r4lacrltm" path="res://assets/enemies/spider/side/biomech_spider_side view6.png" id="26_3lcdq"]
+[ext_resource type="Texture2D" uid="uid://cif86spvh3i3" path="res://assets/enemies/spider/side/biomech_spider_side view7.png" id="27_c3u4t"]
+[ext_resource type="Texture2D" uid="uid://bxo0ggvt5rvob" path="res://assets/enemies/spider/side/biomech_spider_side view8.png" id="28_7kfr6"]
+[ext_resource type="Texture2D" uid="uid://crbhbj6emq0ca" path="res://assets/enemies/spider/side/biomech_spider_side view9.png" id="29_it7dm"]
+[ext_resource type="Texture2D" uid="uid://da8lhwi4kjnra" path="res://assets/enemies/spider/side/biomech_spider_side view10.png" id="30_nl4ld"]
+[ext_resource type="Texture2D" uid="uid://dxgcmdjkrbbpx" path="res://assets/enemies/spider/side/biomech_spider_side view11.png" id="31_5cxwu"]
+[ext_resource type="Texture2D" uid="uid://b3gu4arehytv1" path="res://assets/enemies/spider/side/biomech_spider_side view12.png" id="32_jb07b"]
+[ext_resource type="Texture2D" uid="uid://cyruhuojh7un2" path="res://assets/enemies/spider/side/biomech_spider_side view13.png" id="33_uspfb"]
+[ext_resource type="Texture2D" uid="uid://hn71onwpwnty" path="res://assets/enemies/spider/side/biomech_spider_side view14.png" id="34_6kik5"]
+[ext_resource type="Texture2D" uid="uid://x8ix4aqulk12" path="res://assets/enemies/spider/side/biomech_spider_side view15.png" id="35_6e5vg"]
+[ext_resource type="Texture2D" uid="uid://bp2bo68kjd4un" path="res://assets/enemies/spider/side/biomech_spider_side view16.png" id="36_ubchi"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lgbml"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_6cjfu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_f5r4v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_maf43")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_qkkgd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_1ncue")
+}],
+"loop": 0,
+"name": &"attack_down",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_d063a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_84fxl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_c7vfc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ot74t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_fsry5")
+}],
+"loop": 0,
+"name": &"attack_left",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_ed2x2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_wvth1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_qp0hy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_us1jr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_ui1wd")
+}],
+"loop": 0,
+"name": &"attack_right",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_cwr7k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_s8vjk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_w5rch")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_tc572")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_x5duk")
+}],
+"loop": 0,
+"name": &"attack_up",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("21_ro3h6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_bv4nu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("23_wu0eb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_u0sdc")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("25_4olm8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_3lcdq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_c3u4t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_7kfr6")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("29_it7dm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_nl4ld")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_5cxwu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_jb07b")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("33_uspfb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_6kik5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("35_6e5vg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("36_ubchi")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 9.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v6cnh"]
+radius = 16.0
+
+[node name="SpiderBoss" type="CharacterBody2D" unique_id=322991772]
+script = ExtResource("1_f5r4v")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1248224744]
+texture_filter = 1
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_lgbml")
+animation = &"walk_down"
+frame_progress = 0.6995105
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1519343969]
+texture_filter = 1
+shape = SubResource("CircleShape2D_v6cnh")
