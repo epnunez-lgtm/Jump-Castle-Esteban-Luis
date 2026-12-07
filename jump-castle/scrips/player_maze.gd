@@ -10,7 +10,8 @@ var stamina = 100.0
 var unlimited_stamina = false
 
 @onready var animated_sprite = $AnimatedSprite2D
-
+func _ready() -> void:
+	add_to_group("player")
 
 func _physics_process(_delta):
 	get_input()
