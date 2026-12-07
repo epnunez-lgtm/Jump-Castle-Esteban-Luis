@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://b8o44kw6bd3ke"]
 
-[ext_resource type="Texture2D" uid="uid://d1m68y8ld7vc" path="res://completetileset.png" id="1_7xcbn"]
-[ext_resource type="PackedScene" uid="uid://b5v2weogdk2a7" path="res://player_maze.tscn" id="2_75ieg"]
-[ext_resource type="PackedScene" uid="uid://tl3aih17hbqk" path="res://maps/orb.tscn" id="3_lk2gk"]
+[ext_resource type="Texture2D" uid="uid://d1m68y8ld7vc" path="res://assets/tilesets/completetileset.png" id="1_7xcbn"]
+[ext_resource type="PackedScene" uid="uid://b5v2weogdk2a7" path="res://scenes/player/player_maze.tscn" id="2_75ieg"]
+[ext_resource type="PackedScene" uid="uid://ckthyp18cqth2" path="res://scenes/objects/orb.tscn" id="3_lk2gk"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f34hs"]
 texture = ExtResource("1_7xcbn")

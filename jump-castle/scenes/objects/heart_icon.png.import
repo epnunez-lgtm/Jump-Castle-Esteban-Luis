@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d1m68y8ld7vc"
-path="res://.godot/imported/completetileset.png-7cdcde5082f3d7a0bc5b47d845082b20.ctex"
+uid="uid://tb36h88sli18"
+path="res://.godot/imported/heart_icon.png-b94a7cbd85a952d806343fc4f30d76b3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://completetileset.png"
-dest_files=["res://.godot/imported/completetileset.png-7cdcde5082f3d7a0bc5b47d845082b20.ctex"]
+source_file="res://scenes/objects/heart_icon.png"
+dest_files=["res://.godot/imported/heart_icon.png-b94a7cbd85a952d806343fc4f30d76b3.ctex"]
 
 [params]
 

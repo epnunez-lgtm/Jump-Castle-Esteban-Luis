@@ -99,10 +99,10 @@ func _on_stamina_timer_timeout():
 	animated_sprite.modulate - Color(1.4,4.1,0.8)
 
 
-func take_damage():
+func take_damage(amount = 1):
 	if invincible:
 		return
-	health-= 1
+	health-= amount
 	update_hearts()
 	
 	if health <= 0:

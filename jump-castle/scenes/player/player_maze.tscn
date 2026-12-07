@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b5v2weogdk2a7"]
 
 [ext_resource type="Texture2D" uid="uid://ccht0ncgeso1d" path="res://assets/character/character_idle-sheet.png" id="1_l4f6d"]
-[ext_resource type="Script" uid="uid://clgsiwbe1qy60" path="res://scrips/player_maze.gd" id="1_xjykk"]
-[ext_resource type="Texture2D" uid="uid://tb36h88sli18" path="res://heart_icon.png" id="3_3gsyl"]
+[ext_resource type="Script" uid="uid://clgsiwbe1qy60" path="res://scripts/player_maze.gd" id="1_xjykk"]
+[ext_resource type="Texture2D" uid="uid://tb36h88sli18" path="res://scenes/objects/heart_icon.png" id="3_3gsyl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xjykk"]
 atlas = ExtResource("1_l4f6d")
