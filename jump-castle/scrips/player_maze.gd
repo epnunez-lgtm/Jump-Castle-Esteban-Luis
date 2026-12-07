@@ -1,8 +1,10 @@
+class_name Player
 extends CharacterBody2D
 
-var speed = 40.0
+var speed = 60.0
 var acceleration = 0.1
 var deceleration = 0.1
+var exhausted = false
 
 
 var max_stamina = 100.0
@@ -21,21 +23,23 @@ func _physics_process(_delta):
 func get_input():
 	#sprint
 	var current_speed = speed
-	if Input.is_action_pressed("Sprint") and stamina > 0:
+	if stamina <= 0:
+		exhausted = true
+	elif stamina >= max_stamina:
+		exhausted = false
+	if Input.is_action_pressed("Sprint") and not exhausted:
 		current_speed = speed * 1.75
 		if unlimited_stamina == false:
-			stamina -= 0.5
+			stamina -= 1.0
 	else:
-		stamina += 0.25
+		stamina += 0.15
 	stamina = clamp(stamina, 0, max_stamina)
 
 	# lr
 	if Input.is_action_pressed("D"):
 		velocity.x = lerp(velocity.x, current_speed, acceleration)
-		animated_sprite.flip_h = false
 	elif Input.is_action_pressed("A"):
 		velocity.x = lerp(velocity.x, -current_speed, acceleration)
-		animated_sprite.flip_h = true
 	else:
 		velocity.x = lerp(velocity.x, 0.0, deceleration)
 
@@ -53,18 +57,22 @@ func get_input():
 func update_animation():
 	if velocity.length() > 10:
 		animated_sprite.play("walk")
+		animated_sprite.rotation = lerp_angle(animated_sprite.rotation, velocity.angle() + PI/2 ,0.2)
 	else:
 		animated_sprite.stop()
 		animated_sprite.frame = 0
 
+@onready var stamina_particles = $StaminaParticles
 
 #orb call this
 func start_unlimited_stamina():
 	unlimited_stamina = true
 	stamina = max_stamina
 	$StaminaTimer.start()
-
+	stamina_particles.emitting = true
 
 #10s up
 func _on_stamina_timer_timeout():
 	unlimited_stamina = false
+	stamina_particles.emitting = false
+	animated_sprite.modulate - Color(1.4,4.1,0.8)
