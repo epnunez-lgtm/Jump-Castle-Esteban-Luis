@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://c21s0su6df2sv"]
+
+[ext_resource type="Texture2D" uid="uid://cklfbs5csmo6g" path="res://assets/character/hubplayer.png" id="1_bsgcr"]
+[ext_resource type="Script" uid="uid://clgsiwbe1qy60" path="res://scripts/player_maze.gd" id="1_ry7x1"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c7n5c"]
+atlas = ExtResource("1_bsgcr")
+region = Rect2(0, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lswjq"]
+atlas = ExtResource("1_bsgcr")
+region = Rect2(256, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxbkf"]
+atlas = ExtResource("1_bsgcr")
+region = Rect2(512, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t50d4"]
+atlas = ExtResource("1_bsgcr")
+region = Rect2(768, 0, 256, 256)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o3w1o"]
+atlas = ExtResource("1_bsgcr")
+region = Rect2(1024, 0, 256, 256)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_71ky3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c7n5c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lswjq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qxbkf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t50d4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o3w1o")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ctfur"]
+size = Vector2(20, 29.200495)
+
+[node name="Player_Hub" type="CharacterBody2D" unique_id=1309805140]
+scale = Vector2(0.47992334, 0.34920108)
+script = ExtResource("1_ry7x1")
+rotate_to_move = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2133398198]
+sprite_frames = SubResource("SpriteFrames_71ky3")
+animation = &"walk"
+frame_progress = 0.27318418
+
+[node name="Area2D" type="Area2D" parent="." unique_id=597485204]
+scale = Vector2(0.7526181, 0.8133256)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1934503932]
+position = Vector2(-3.2713692, 60.137257)
+rotation = -3.1415925
+scale = Vector2(2.4915128, -4.7073383)
+shape = SubResource("RectangleShape2D_ctfur")
+
+[node name="StaminaTimer" type="Timer" parent="."]
+wait_time = 10.0
+one_shot = true
+
+[node name="StaminaParticles" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 20
+emission_shape = 1
+emission_sphere_radius = 63.12
+gravity = Vector2(0, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 25.0
+
+[connection signal="timeout" from="StaminaTimer" to="." method="_on_stamina_timer_timeout"]

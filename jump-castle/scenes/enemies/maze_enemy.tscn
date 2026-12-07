@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/maze_enemy.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 1.png" id="f1"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 2.png" id="f2"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 3.png" id="f3"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 4.png" id="f4"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 5.png" id="f5"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 6.png" id="f6"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 7.png" id="f7"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 8.png" id="f8"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 9.png" id="f9"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 10.png" id="f10"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 11.png" id="f11"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 12.png" id="f12"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 13.png" id="f13"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 14.png" id="f14"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 15.png" id="f15"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 16.png" id="f16"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 17.png" id="f17"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 18.png" id="f18"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 19.png" id="f19"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 20.png" id="f20"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 21.png" id="f21"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 22.png" id="f22"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 23.png" id="f23"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 24.png" id="f24"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 25.png" id="f25"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 26.png" id="f26"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 27.png" id="f27"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 28.png" id="f28"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 29.png" id="f29"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 30.png" id="f30"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 31.png" id="f31"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 32.png" id="f32"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 33.png" id="f33"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 34.png" id="f34"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 35.png" id="f35"]
+[ext_resource type="Texture2D" path="res://assets/enemies/spider/topdown/biomech_spider_topdown 36.png" id="f36"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_enemy"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": ExtResource("f1")}, {"duration": 1.0, "texture": ExtResource("f2")}, {"duration": 1.0, "texture": ExtResource("f3")}, {"duration": 1.0, "texture": ExtResource("f4")}],
+"loop": true,
+"name": &"walk_down",
+"speed": 9.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("f5")}, {"duration": 1.0, "texture": ExtResource("f6")}, {"duration": 1.0, "texture": ExtResource("f7")}, {"duration": 1.0, "texture": ExtResource("f8")}],
+"loop": true,
+"name": &"walk_left",
+"speed": 9.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("f9")}, {"duration": 1.0, "texture": ExtResource("f10")}, {"duration": 1.0, "texture": ExtResource("f11")}, {"duration": 1.0, "texture": ExtResource("f12")}],
+"loop": true,
+"name": &"walk_right",
+"speed": 9.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("f13")}, {"duration": 1.0, "texture": ExtResource("f14")}, {"duration": 1.0, "texture": ExtResource("f15")}, {"duration": 1.0, "texture": ExtResource("f16")}],
+"loop": true,
+"name": &"walk_up",
+"speed": 9.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("f17")}, {"duration": 1.0, "texture": ExtResource("f18")}, {"duration": 1.0, "texture": ExtResource("f19")}, {"duration": 1.0, "texture": ExtResource("f20")}, {"duration": 1.0, "texture": ExtResource("f21")}],
+"loop": false,
+"name": &"attack_down",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("f22")}, {"duration": 1.0, "texture": ExtResource("f23")}, {"duration": 1.0, "texture": ExtResource("f24")}, {"duration": 1.0, "texture": ExtResource("f25")}, {"duration": 1.0, "texture": ExtResource("f26")}],
+"loop": false,
+"name": &"attack_left",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("f27")}, {"duration": 1.0, "texture": ExtResource("f28")}, {"duration": 1.0, "texture": ExtResource("f29")}, {"duration": 1.0, "texture": ExtResource("f30")}, {"duration": 1.0, "texture": ExtResource("f31")}],
+"loop": false,
+"name": &"attack_right",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": ExtResource("f32")}, {"duration": 1.0, "texture": ExtResource("f33")}, {"duration": 1.0, "texture": ExtResource("f34")}, {"duration": 1.0, "texture": ExtResource("f35")}, {"duration": 1.0, "texture": ExtResource("f36")}],
+"loop": false,
+"name": &"attack_up",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_enemy"]
+radius = 7.0
+
+[node name="MazeEnemy" type="CharacterBody2D"]
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_enemy")
+animation = &"walk_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_enemy")
