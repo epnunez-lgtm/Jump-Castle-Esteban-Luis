@@ -1,0 +1,41 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/gate.gd" id="1_gate"]
+[ext_resource type="Texture2D" path="res://assets/level_objects/gate_bars.png" id="2_bars"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_block"]
+size = Vector2(20, 34)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
+size = Vector2(26, 40)
+
+[node name="Gate" type="Node2D"]
+script = ExtResource("1_gate")
+
+[node name="Sparkle" type="CPUParticles2D" parent="."]
+position = Vector2(0, -14)
+amount = 12
+lifetime = 1.4
+emission_shape = 3
+emission_rect_extents = Vector2(9, 14)
+gravity = Vector2(0, -10)
+initial_velocity_min = 2.0
+initial_velocity_max = 6.0
+color = Color(1, 0.9, 0.55, 1)
+
+[node name="Bars" type="Sprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -17)
+texture = ExtResource("2_bars")
+
+[node name="Blocker" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Blocker"]
+position = Vector2(0, -17)
+shape = SubResource("RectangleShape2D_block")
+
+[node name="Trigger" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger"]
+position = Vector2(0, -17)
+shape = SubResource("RectangleShape2D_trigger")
