@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://ccht0ncgeso1d" path="res://assets/character/character_idle-sheet.png" id="1_l4f6d"]
 [ext_resource type="Script" uid="uid://clgsiwbe1qy60" path="res://scrips/player_maze.gd" id="1_xjykk"]
+[ext_resource type="Texture2D" uid="uid://tb36h88sli18" path="res://heart_icon.png" id="3_3gsyl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xjykk"]
 atlas = ExtResource("1_l4f6d")
@@ -70,6 +71,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_71ky3"]
 size = Vector2(30.399998, 24.399998)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xjykk"]
+bg_color = Color(1, 1, 1, 1)
+
 [node name="PlayerMaze" type="CharacterBody2D" unique_id=316388956]
 script = ExtResource("1_xjykk")
 
@@ -97,5 +101,68 @@ emission_sphere_radius = 63.12
 gravity = Vector2(0, 0)
 initial_velocity_min = 10.0
 initial_velocity_max = 25.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=965471901]
+
+[node name="StaminaBar" type="ProgressBar" parent="CanvasLayer" unique_id=2135150079]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 220.0
+offset_bottom = 40.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_xjykk")
+show_percentage = false
+
+[node name="Label" type="Label" parent="CanvasLayer/StaminaBar" unique_id=203107605]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "Stamina"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Hearts" type="HBoxContainer" parent="CanvasLayer" unique_id=352423138]
+offset_left = 20.0
+offset_top = 50.0
+offset_right = 60.0
+offset_bottom = 90.0
+
+[node name="Heart1" type="TextureRect" parent="CanvasLayer/Hearts" unique_id=2102188144]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_3gsyl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart2" type="TextureRect" parent="CanvasLayer/Hearts" unique_id=1115200859]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_3gsyl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart3" type="TextureRect" parent="CanvasLayer/Hearts" unique_id=1217061125]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_3gsyl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart4" type="TextureRect" parent="CanvasLayer/Hearts" unique_id=1273084340]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_3gsyl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart5" type="TextureRect" parent="CanvasLayer/Hearts" unique_id=1866125456]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_3gsyl")
+expand_mode = 1
+stretch_mode = 5
 
 [connection signal="timeout" from="StaminaTimer" to="." method="_on_stamina_timer_timeout"]
