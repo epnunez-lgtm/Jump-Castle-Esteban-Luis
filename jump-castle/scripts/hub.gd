@@ -14,6 +14,7 @@ func _ready():
 
 	if GameState.new_gate:
 		GameState.new_gate = false
+		GameState.play_sound("gate_open")
 		GameState.show_message("A NEW GATE HAS OPENED")
 	elif GameState.finished.is_empty():
 		GameState.show_message("FIND THE OPEN GATE")

@@ -4,11 +4,11 @@ const HUB = "res://scenes/levels/HUD.tscn"
 const MENU = "res://scenes/ui/menu.tscn"
 
 #levels behind each hub gate, in the order you play them
-#add level5 / level6 / level7 here when they're made
+#to add a level: put its path in the right list (and a name in SCENE_NAMES below)
 var wings = {
 	"top": ["res://scenes/levels/level1-2.tscn", "res://scenes/levels/level2.tscn"],
 	"right": ["res://scenes/levels/level3.tscn", "res://scenes/levels/level4.tscn"],
-	"left": [],
+	"left": ["res://scenes/levels/level5.tscn", "res://scenes/levels/level6.tscn"],
 	"bottom": ["res://scenes/levels/level7-boss.tscn", "res://scenes/levels/boss.tscn"],
 }
 #order the gates unlock in
@@ -27,7 +27,7 @@ var message
 #loading screen
 const SCENE_NAMES = {
 	"HUD": "THE HUB", "level1-2": "MAZE 1", "level2": "MAZE 2", "level3": "MAZE 3",
-	"level4": "MAZE 4", "level7-boss": "MAZE 7", "boss": "THE SPIDER'S NEST", "menu": "MAIN MENU",
+	"level4": "MAZE 4", "level5": "MAZE 5", "level6": "MAZE 6", "level7-boss": "MAZE 7", "boss": "THE SPIDER'S NEST", "menu": "MAIN MENU",
 }
 const TIPS = [
 	"HOLD SHIFT TO SPRINT",
@@ -47,6 +47,19 @@ var loading_fill
 var loading_spider
 var spider_frames = []
 var spider_time = 0.0
+
+#music for each scene (scenes not in here keep the maze music)
+const MUSIC = {
+	"menu": "res://assets/audio/music/menu.ogg",
+	"HUD": "res://assets/audio/music/hub.ogg",
+	"level7-boss": "res://assets/audio/music/tombs.mp3",
+	"boss": "res://assets/audio/music/boss.mp3",
+}
+const MAZE_MUSIC = "res://assets/audio/music/maze.ogg"
+const MUSIC_VOLUME = -10.0
+var music
+var music_path = ""
+var sounds = []
 
 
 func _ready():
@@ -71,6 +84,58 @@ func _ready():
 	message.modulate.a = 0.0
 	layer.add_child(message)
 	make_loading_screen(layer)
+
+	music = AudioStreamPlayer.new()
+	music.volume_db = MUSIC_VOLUME
+	add_child(music)
+	for i in 6:
+		var p = AudioStreamPlayer.new()
+		add_child(p)
+		sounds.append(p)
+	#music for the first scene (the menu, or the level you ran with F6)
+	start_music.call_deferred()
+
+
+func music_for(path):
+	var scene_name = path.get_file().get_basename()
+	return MUSIC.get(scene_name, MAZE_MUSIC)
+
+
+func start_music():
+	var scene = get_tree().current_scene
+	if scene:
+		play_music(music_for(scene.scene_file_path))
+
+
+func play_music(path):
+	if path == music_path and music.playing:
+		return
+	music_path = path
+	var stream = load(path)
+	stream.loop = true
+	music.stream = stream
+	music.volume_db = -40.0
+	music.play()
+	create_tween().tween_property(music, "volume_db", MUSIC_VOLUME, 1.0)
+
+
+func fade_music_out(time):
+	var tw = create_tween()
+	tw.tween_property(music, "volume_db", -40.0, time)
+	await tw.finished
+	music.stop()
+	music_path = ""
+
+
+#play a sound from assets/audio/sfx, e.g. GameState.play_sound("door")
+func play_sound(sound_name, volume = 0.0, pitch = 1.0):
+	for p in sounds:
+		if not p.playing:
+			p.stream = load("res://assets/audio/sfx/%s.wav" % sound_name)
+			p.volume_db = volume
+			p.pitch_scale = pitch
+			p.play()
+			return
 
 
 func make_loading_screen(layer):
@@ -175,8 +240,9 @@ func is_open(wing):
 
 
 func enter_wing(wing):
-	if not is_open(wing):
+	if not is_open(wing) or busy:
 		return
+	play_sound("door")
 	current_wing = wing
 	level_index = 0
 	go_to(wings[wing][0])
@@ -184,6 +250,9 @@ func enter_wing(wing):
 
 #call this when the player reaches the end of a level
 func level_finished():
+	if busy:
+		return
+	play_sound("door")
 	find_where_we_are()
 	var list = wings.get(current_wing, [])
 	level_index += 1
@@ -196,6 +265,7 @@ func level_finished():
 #the key at the end of a gate's last maze
 func key_found():
 	find_where_we_are()
+	play_sound("key")
 	show_message("KEY FOUND!")
 	await get_tree().create_timer(1.2).timeout
 	finish_wing()
@@ -203,7 +273,12 @@ func key_found():
 
 func finish_wing():
 	if current_wing != "":
-		finished[current_wing] = true
+		#every gate before this one counts as done too
+		#(so testing one level with F6 still opens the right next gate)
+		for w in order:
+			finished[w] = true
+			if w == current_wing:
+				break
 		came_from = current_wing
 	current_wing = ""
 	new_gate = open_wing() != ""
@@ -231,6 +306,9 @@ func go_to(path):
 	if busy:
 		return
 	busy = true
+	#new song? fade the old one out while the screen goes dark
+	if music_for(path) != music_path:
+		fade_music_out(0.6)
 	await fade_to(1.0, 0.25)
 
 	#show the loading screen and load the next scene in the background
@@ -269,6 +347,7 @@ func go_to(path):
 		get_tree().change_scene_to_file(path)
 	await get_tree().process_frame
 	await get_tree().process_frame
+	play_music(music_for(path))
 	await fade_to(0.0, 0.3)
 	busy = false
 

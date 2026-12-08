@@ -41,4 +41,5 @@ func _on_trigger(body):
 	elif GameState.wings[wing].is_empty():
 		GameState.show_message("THIS GATE IS SEALED")
 	else:
+		GameState.play_sound("locked")
 		GameState.show_message("LOCKED - FIND THE KEY")

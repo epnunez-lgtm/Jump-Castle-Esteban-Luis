@@ -86,20 +86,18 @@ scale = Vector2(0.1, 0.1)
 position = Vector2(1131, 468)
 scale = Vector2(0.1, 0.1)
 
-[node name="Key" parent="." instance=ExtResource("91_key")]
+[node name="Key" parent="." unique_id=1638806583 instance=ExtResource("91_key")]
 position = Vector2(1530, 1368)
 
-[node name="GameCamera" parent="." instance=ExtResource("90_cam")]
+[node name="GameCamera" parent="." unique_id=928504801 instance=ExtResource("90_cam")]
 
-[node name="Enemy1" parent="." instance=ExtResource("95_enemy")]
+[node name="Enemy1" parent="." unique_id=300497727 instance=ExtResource("95_enemy")]
 position = Vector2(1272, 504)
-mode = "roam"
 
-[node name="Enemy2" parent="." instance=ExtResource("95_enemy")]
+[node name="Enemy2" parent="." unique_id=25860449 instance=ExtResource("95_enemy")]
 position = Vector2(584, 1144)
 mode = "chase"
 
-[node name="Enemy3" parent="." instance=ExtResource("95_enemy")]
+[node name="Enemy3" parent="." unique_id=1162204022 instance=ExtResource("95_enemy")]
 position = Vector2(1560, 1352)
 mode = "chase"
-
