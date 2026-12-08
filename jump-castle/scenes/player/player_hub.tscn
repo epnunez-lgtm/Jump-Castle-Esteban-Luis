@@ -1,46 +1,47 @@
 [gd_scene format=3 uid="uid://c21s0su6df2sv"]
 
-[ext_resource type="Texture2D" uid="uid://cklfbs5csmo6g" path="res://assets/character/hubplayer.png" id="1_bsgcr"]
 [ext_resource type="Script" uid="uid://clgsiwbe1qy60" path="res://scripts/player_maze.gd" id="1_ry7x1"]
 [ext_resource type="Texture2D" uid="uid://tb36h88sli18" path="res://scenes/objects/heart_icon.png" id="3_3gsyl"]
+[ext_resource type="Texture2D" uid="uid://d242evrkrlwns" path="res://scenes/objects/finalblurredhubcharacter.png" id="2_caodm"]
+[ext_resource type="Texture2D" uid="uid://tb36h88sli18" path="res://scenes/objects/heart_icon.png" id="3_caodm"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_c7n5c"]
-atlas = ExtResource("1_bsgcr")
-region = Rect2(0, 0, 256, 256)
+[sub_resource type="AtlasTexture" id="AtlasTexture_plde2"]
+atlas = ExtResource("2_caodm")
+region = Rect2(0, 0, 262, 262)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_lswjq"]
-atlas = ExtResource("1_bsgcr")
-region = Rect2(256, 0, 256, 256)
+[sub_resource type="AtlasTexture" id="AtlasTexture_07cwo"]
+atlas = ExtResource("2_caodm")
+region = Rect2(262, 0, 262, 262)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qxbkf"]
-atlas = ExtResource("1_bsgcr")
-region = Rect2(512, 0, 256, 256)
+[sub_resource type="AtlasTexture" id="AtlasTexture_340qj"]
+atlas = ExtResource("2_caodm")
+region = Rect2(524, 0, 262, 262)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_t50d4"]
-atlas = ExtResource("1_bsgcr")
-region = Rect2(768, 0, 256, 256)
+[sub_resource type="AtlasTexture" id="AtlasTexture_wreiy"]
+atlas = ExtResource("2_caodm")
+region = Rect2(786, 0, 262, 262)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_o3w1o"]
-atlas = ExtResource("1_bsgcr")
-region = Rect2(1024, 0, 256, 256)
+[sub_resource type="AtlasTexture" id="AtlasTexture_dp401"]
+atlas = ExtResource("2_caodm")
+region = Rect2(1048, 0, 262, 262)
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_71ky3"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_v0e7s"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_c7n5c")
+"texture": SubResource("AtlasTexture_plde2")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_lswjq")
+"texture": SubResource("AtlasTexture_07cwo")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_qxbkf")
+"texture": SubResource("AtlasTexture_340qj")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_t50d4")
+"texture": SubResource("AtlasTexture_wreiy")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_o3w1o")
+"texture": SubResource("AtlasTexture_dp401")
 }],
 "loop": 1,
 "name": &"walk",
@@ -48,7 +49,10 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ctfur"]
-size = Vector2(20, 29.200495)
+size = Vector2(25.003994, 25.081202)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_plde2"]
+bg_color = Color(1, 1, 1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xjykk"]
 bg_color = Color(1, 1, 1, 1)
@@ -59,17 +63,18 @@ script = ExtResource("1_ry7x1")
 rotate_to_move = false
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2133398198]
-sprite_frames = SubResource("SpriteFrames_71ky3")
+position = Vector2(-1.9481812, 30.433258)
+scale = Vector2(0.9851284, 1.232315)
+sprite_frames = SubResource("SpriteFrames_v0e7s")
 animation = &"walk"
-frame_progress = 0.27318418
 
 [node name="Area2D" type="Area2D" parent="." unique_id=597485204]
 scale = Vector2(0.7526181, 0.8133256)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1934503932]
-position = Vector2(-3.2713692, 60.137257)
+position = Vector2(-4.167333, 30.963531)
 rotation = -3.1415925
-scale = Vector2(2.4915128, -4.7073383)
+scale = Vector2(3, -5.666)
 shape = SubResource("RectangleShape2D_ctfur")
 
 [node name="StaminaTimer" type="Timer" parent="." unique_id=1148442740]
@@ -77,6 +82,11 @@ wait_time = 10.0
 one_shot = true
 
 [node name="StaminaParticles" type="CPUParticles2D" parent="." unique_id=1000541744]
+[node name="StaminaTimer" type="Timer" parent="." unique_id=126964847]
+wait_time = 10.0
+one_shot = true
+
+[node name="StaminaParticles" type="CPUParticles2D" parent="." unique_id=1737577210]
 emitting = false
 amount = 20
 emission_shape = 1
@@ -90,6 +100,9 @@ scale = Vector2(0.5, 0.5)
 transform = Transform2D(0.5, 0, 0, 0.5, 0, 0)
 
 [node name="StaminaBar" type="ProgressBar" parent="CanvasLayer" unique_id=1289779698]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1920012119]
+
+[node name="StaminaBar" type="ProgressBar" parent="CanvasLayer" unique_id=648089198]
 offset_left = 20.0
 offset_top = 20.0
 offset_right = 220.0
@@ -98,6 +111,10 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_xjykk")
 show_percentage = false
 
 [node name="Label" type="Label" parent="CanvasLayer/StaminaBar" unique_id=1470123721]
+theme_override_styles/fill = SubResource("StyleBoxFlat_plde2")
+show_percentage = false
+
+[node name="Label" type="Label" parent="CanvasLayer/StaminaBar" unique_id=567054081]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
@@ -110,6 +127,7 @@ vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="Hearts" type="HBoxContainer" parent="CanvasLayer" unique_id=700256164]
+[node name="Hearts" type="HBoxContainer" parent="CanvasLayer" unique_id=1912282853]
 offset_left = 20.0
 offset_top = 50.0
 offset_right = 60.0
@@ -147,6 +165,38 @@ stretch_mode = 5
 custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
 texture = ExtResource("3_3gsyl")
+[node name="Heart1" type="TextureRect" parent="CanvasLayer/Hearts" unique_id=702012513]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_caodm")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart2" type="TextureRect" parent="CanvasLayer/Hearts" unique_id=943656040]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_caodm")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart3" type="TextureRect" parent="CanvasLayer/Hearts" unique_id=677656553]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_caodm")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart4" type="TextureRect" parent="CanvasLayer/Hearts" unique_id=102910620]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_caodm")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart5" type="TextureRect" parent="CanvasLayer/Hearts" unique_id=1260197998]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_caodm")
 expand_mode = 1
 stretch_mode = 5
 
