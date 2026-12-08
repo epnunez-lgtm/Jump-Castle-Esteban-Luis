@@ -259,7 +259,7 @@ position = Vector2(219, 225)
 
 [node name="Player_Hub" parent="." unique_id=1309805140 instance=ExtResource("3_skx2t")]
 position = Vector2(219, 88)
-scale = Vector2(0.3146, 0.2331)
+scale = Vector2(0.21530269, 0.14337654)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=74775676]
 offset = Vector2(232.045, 180.59)

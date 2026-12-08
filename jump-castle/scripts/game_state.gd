@@ -60,6 +60,7 @@ const MUSIC_VOLUME = -10.0
 var music
 var music_path = ""
 var sounds = []
+var options
 
 
 func _ready():
@@ -85,15 +86,38 @@ func _ready():
 	layer.add_child(message)
 	make_loading_screen(layer)
 
+	options = preload("res://scripts/options_menu.gd").new()
+	add_child(options)
+
 	music = AudioStreamPlayer.new()
 	music.volume_db = MUSIC_VOLUME
+	music.bus = "Music"
 	add_child(music)
 	for i in 6:
 		var p = AudioStreamPlayer.new()
+		p.bus = "SFX"
 		add_child(p)
 		sounds.append(p)
 	#music for the first scene (the menu, or the level you ran with F6)
 	start_music.call_deferred()
+
+
+#Esc pauses the game and opens the options (Esc again closes them)
+func _unhandled_input(event):
+	if not event.is_action_pressed("ui_cancel"):
+		return
+	if options.visible:
+		options.close()
+	elif not busy and not loading.visible and not is_in_menu():
+		options.open(true)
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+
+func is_in_menu():
+	var scene = get_tree().current_scene
+	return scene == null or scene.scene_file_path == MENU
 
 
 func music_for(path):

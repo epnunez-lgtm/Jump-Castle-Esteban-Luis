@@ -31,12 +31,15 @@ texture = ExtResource("1_k5de2")
 4:1/0 = 0
 5:1/0 = 0
 6:1/0 = 0
+9:1/next_alternative_id = 2
 9:1/0 = 0
 9:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, 0.73707485, 8, 1.3267345, -8, 8, -8)
 9:1/1 = 1
+10:1/next_alternative_id = 2
 10:1/0 = 0
 10:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(8, 8, -8, 8, -8, -8, 8, -8)
 10:1/1 = 1
+11:1/next_alternative_id = 2
 11:1/0 = 0
 11:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, -0.73707485, -8, -1.3267345, 8, -8, 8)
 11:1/1 = 1
@@ -205,7 +208,6 @@ layer_3/tile_data = PackedInt32Array(1638435, 851968, 4, 1703971, 851968, 5, 163
 
 [node name="Top" parent="Gates" unique_id=503700920 instance=ExtResource("5_gate")]
 position = Vector2(424.2, 189.9)
-wing = "top"
 spawn_offset = Vector2(0, 16.6)
 
 [node name="Right" parent="Gates" unique_id=1379596506 instance=ExtResource("5_gate")]
@@ -216,7 +218,7 @@ spawn_offset = Vector2(-31.6, -9.7)
 [node name="Left" parent="Gates" unique_id=1271025851 instance=ExtResource("5_gate")]
 position = Vector2(184.2, 396.3)
 wing = "left"
-spawn_offset = Vector2(31.6, -9.7)
+spawn_offset = Vector2(28, 7)
 
 [node name="Bottom" parent="Gates" unique_id=1637877632 instance=ExtResource("5_gate")]
 position = Vector2(424.2, 556.96)

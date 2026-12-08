@@ -98,7 +98,6 @@ func start_unlimited_stamina():
 func _on_stamina_timer_timeout():
 	unlimited_stamina = false
 	stamina_particles.emitting = false
-	animated_sprite.modulate - Color(1.4,4.1,0.8)
 
 
 func take_damage(amount = 1):
