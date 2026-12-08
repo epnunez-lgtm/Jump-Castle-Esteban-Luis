@@ -8,5 +8,6 @@ func _process(delta):
 
 func _on_body_entered(body):
 	if body is Player:
+		GameState.play_sound("orb")
 		body.start_unlimited_stamina()
 		queue_free()   

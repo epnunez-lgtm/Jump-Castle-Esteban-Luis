@@ -3,6 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://d1m68y8ld7vc" path="res://assets/tilesets/completetileset.png" id="1_7xcbn"]
 [ext_resource type="PackedScene" uid="uid://b5v2weogdk2a7" path="res://scenes/player/player_maze.tscn" id="2_75ieg"]
 [ext_resource type="PackedScene" uid="uid://ckthyp18cqth2" path="res://scenes/objects/orb.tscn" id="3_lk2gk"]
+[ext_resource type="PackedScene" path="res://scenes/objects/game_camera.tscn" id="90_cam"]
+[ext_resource type="PackedScene" path="res://scenes/objects/key.tscn" id="91_key"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/maze_enemy.tscn" id="95_enemy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_f34hs"]
 texture = ExtResource("1_7xcbn")
@@ -61,7 +64,7 @@ tile_map_data = PackedByteArray("AAAAAFcAAAAJAAgAAAABAFcAAAAJAAgAAAACAFcAAAAJAAg
 tile_set = SubResource("TileSet_fque1")
 
 [node name="PlayerMaze" parent="." unique_id=316388956 instance=ExtResource("2_75ieg")]
-position = Vector2(55, 1444)
+position = Vector2(-1193, 1173)
 scale = Vector2(0.15, 0.15)
 
 [node name="Area2D" parent="." unique_id=241417954 instance=ExtResource("3_lk2gk")]
@@ -83,3 +86,18 @@ scale = Vector2(0.125, 0.125)
 [node name="Area2D5" parent="." unique_id=47204986 instance=ExtResource("3_lk2gk")]
 position = Vector2(389, 1454)
 scale = Vector2(0.125, 0.125)
+
+[node name="Key" parent="." unique_id=398512756 instance=ExtResource("91_key")]
+position = Vector2(-1184, 1128)
+
+[node name="GameCamera" parent="." unique_id=354262903 instance=ExtResource("90_cam")]
+
+[node name="Enemy1" parent="." unique_id=874810554 instance=ExtResource("95_enemy")]
+position = Vector2(1272, 1432)
+
+[node name="Enemy2" parent="." unique_id=2044308597 instance=ExtResource("95_enemy")]
+position = Vector2(984, 1432)
+
+[node name="Enemy3" parent="." unique_id=581158975 instance=ExtResource("95_enemy")]
+position = Vector2(-584, 1112)
+mode = "chase"

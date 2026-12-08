@@ -171,12 +171,13 @@ func _on_frame_changed():
 
 
 func hit_player():
-	if player.has_method("take_damage"):
-		player.take_damage(damage)
-	#knock the player back and flash them red
+	#knock the player back
 	var push = (player.global_position - global_position).normalized() * knockback
 	player.velocity += push
-	if player.has_node("AnimatedSprite2D"):
+	GameState.play_sound("bite", 0.0, randf_range(0.9, 1.1))
+	if player.has_method("take_damage"):
+		player.take_damage(damage)   #the player shows its own hurt blink
+	elif player.has_node("AnimatedSprite2D"):
 		var s = player.get_node("AnimatedSprite2D")
 		s.modulate = Color(1, 0.3, 0.3)
 		create_tween().tween_property(s, "modulate", Color.WHITE, 0.3)

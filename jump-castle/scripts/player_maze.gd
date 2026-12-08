@@ -8,13 +8,13 @@ var exhausted = false
 var max_health = 5
 var health = 5
 var invincible = false
-@onready var hearts = $CanvasLayer/Hearts.get_children()
+@onready var hearts = $CanvasLayer/Hearts.get_children() if has_node("CanvasLayer/Hearts") else []
 
 
 var max_stamina = 100.0
 var stamina = 100.0
 var unlimited_stamina = false
-@onready var stamina_bar = $CanvasLayer/StaminaBar
+@onready var stamina_bar = get_node_or_null("CanvasLayer/StaminaBar")
 
 #maze player (seen from above) turns to face where it walks,
 #hub player (seen from the side) just flips left/right
@@ -28,8 +28,10 @@ func _ready() -> void:
 func _physics_process(_delta):
 	get_input()
 	update_animation()
+	if stamina_bar == null:
+		return
 	stamina_bar.value = stamina
-	
+
 	if unlimited_stamina:
 		stamina_bar.self_modulate = Color.YELLOW
 	else:

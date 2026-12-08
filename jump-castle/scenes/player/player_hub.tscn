@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cklfbs5csmo6g" path="res://assets/character/hubplayer.png" id="1_bsgcr"]
 [ext_resource type="Script" uid="uid://clgsiwbe1qy60" path="res://scripts/player_maze.gd" id="1_ry7x1"]
+[ext_resource type="Texture2D" uid="uid://tb36h88sli18" path="res://scenes/objects/heart_icon.png" id="3_3gsyl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_c7n5c"]
 atlas = ExtResource("1_bsgcr")
@@ -49,6 +50,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ctfur"]
 size = Vector2(20, 29.200495)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xjykk"]
+bg_color = Color(1, 1, 1, 1)
+
 [node name="Player_Hub" type="CharacterBody2D" unique_id=1309805140]
 scale = Vector2(0.47992334, 0.34920108)
 script = ExtResource("1_ry7x1")
@@ -68,11 +72,11 @@ rotation = -3.1415925
 scale = Vector2(2.4915128, -4.7073383)
 shape = SubResource("RectangleShape2D_ctfur")
 
-[node name="StaminaTimer" type="Timer" parent="."]
+[node name="StaminaTimer" type="Timer" parent="." unique_id=1148442740]
 wait_time = 10.0
 one_shot = true
 
-[node name="StaminaParticles" type="CPUParticles2D" parent="."]
+[node name="StaminaParticles" type="CPUParticles2D" parent="." unique_id=1000541744]
 emitting = false
 amount = 20
 emission_shape = 1
@@ -80,5 +84,70 @@ emission_sphere_radius = 63.12
 gravity = Vector2(0, 0)
 initial_velocity_min = 10.0
 initial_velocity_max = 25.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1259117703]
+scale = Vector2(0.5, 0.5)
+transform = Transform2D(0.5, 0, 0, 0.5, 0, 0)
+
+[node name="StaminaBar" type="ProgressBar" parent="CanvasLayer" unique_id=1289779698]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 220.0
+offset_bottom = 40.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_xjykk")
+show_percentage = false
+
+[node name="Label" type="Label" parent="CanvasLayer/StaminaBar" unique_id=1470123721]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "Stamina"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Hearts" type="HBoxContainer" parent="CanvasLayer" unique_id=700256164]
+offset_left = 20.0
+offset_top = 50.0
+offset_right = 60.0
+offset_bottom = 90.0
+
+[node name="Heart1" type="TextureRect" parent="CanvasLayer/Hearts" unique_id=473125404]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_3gsyl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart2" type="TextureRect" parent="CanvasLayer/Hearts" unique_id=1024952159]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_3gsyl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart3" type="TextureRect" parent="CanvasLayer/Hearts" unique_id=1964116527]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_3gsyl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart4" type="TextureRect" parent="CanvasLayer/Hearts" unique_id=1135403129]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_3gsyl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Heart5" type="TextureRect" parent="CanvasLayer/Hearts" unique_id=221154529]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("3_3gsyl")
+expand_mode = 1
+stretch_mode = 5
 
 [connection signal="timeout" from="StaminaTimer" to="." method="_on_stamina_timer_timeout"]

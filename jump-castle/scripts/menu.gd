@@ -7,6 +7,7 @@ func _ready() -> void:
 	$PlayButton.grab_focus()
 
 func _on_play() -> void:
+	GameState.play_sound("click")
 	GameState.new_game()
 
 func _on_options() -> void:

@@ -83,6 +83,7 @@ func intro():
 
 	#door slams behind you
 	set_door(false)
+	GameState.play_sound("door", 0.0, 0.7)
 	shake_camera(4.0, 0.3)
 	punch = 0.1
 	await wait(0.6)
@@ -97,6 +98,7 @@ func intro():
 	await wait(1.2)
 
 	#spider bursts out
+	GameState.play_sound("boss_roar", 3.0, 0.8)
 	await spider.appear()
 	shake_camera(9.0, 0.6)
 	punch = 0.25
@@ -174,6 +176,7 @@ func add_exit():
 
 
 func _on_spider_slammed():
+	GameState.play_sound("boss_crash", 0.0, randf_range(0.9, 1.1))
 	shake_camera(5.0, 0.35)
 	punch = 0.08
 
@@ -185,6 +188,8 @@ func _on_spider_died():
 		player.set_physics_process(false)
 
 	#slow motion close-up on the spider
+	GameState.play_sound("boss_die", 3.0, 0.8)
+	GameState.fade_music_out(1.5)
 	Engine.time_scale = 0.3
 	shake_camera(6.0, 0.5)
 	await move_camera(where, 0.25, 1.4)
@@ -195,6 +200,7 @@ func _on_spider_died():
 	#show the exit opening
 	await move_camera(door_position(), 0.9, 1.1)
 	set_door(true)
+	GameState.play_sound("door")
 	add_exit()
 	shake_camera(4.0, 0.4)
 	punch = 0.1
