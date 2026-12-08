@@ -11,7 +11,14 @@ func _on_play() -> void:
 	GameState.new_game()
 
 func _on_options() -> void:
-	print("options: not made yet")
+	GameState.play_sound("click")
+	if not GameState.options.closed.is_connected(_on_options_closed):
+		GameState.options.closed.connect(_on_options_closed)
+	GameState.options.open(false)
+
+func _on_options_closed() -> void:
+	if is_inside_tree():
+		$OptionsButton.grab_focus()
 
 func _on_quit() -> void:
 	get_tree().quit()

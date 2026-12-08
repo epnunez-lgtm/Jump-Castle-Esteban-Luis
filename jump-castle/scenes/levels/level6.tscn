@@ -64,7 +64,7 @@ tile_map_data = PackedByteArray("AAAAAFcAAAAJAAgAAAABAFcAAAAJAAgAAAACAFcAAAAJAAg
 tile_set = SubResource("TileSet_fque1")
 
 [node name="PlayerMaze" parent="." unique_id=316388956 instance=ExtResource("2_75ieg")]
-position = Vector2(-1193, 1173)
+position = Vector2(775, 859)
 scale = Vector2(0.15, 0.15)
 
 [node name="Area2D" parent="." unique_id=241417954 instance=ExtResource("3_lk2gk")]
